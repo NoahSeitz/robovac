@@ -24,3 +24,9 @@ const int pinSTBYTwo = 10;
 const int pinPWMBTwo = 3;
 const int pinBIN1Two = 9;
 const int pinBIN2Two = 46;
+
+//Motor encoders
+const int pinEncoder1One = 21;
+const int pinEncoder2One = 47;
+const int pinEncoder1Two = 11;
+const int pinEncoder2Two = 12;

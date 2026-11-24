@@ -49,7 +49,7 @@ float getGyroHeading() {
   float gz = readGyroZ() - gzBias;
 
   // DEADZONE: If rotation speed is tiny, treat it as absolute zero
-  if (abs(gz) < 0.4) {  // Adjust 0.4 up or down if it's too sensitive or sluggish
+  if (abs(gz) < 0.5) {  // Adjust 0.4 up or down if it's too sensitive or sluggish
     gz = 0;
   }
 

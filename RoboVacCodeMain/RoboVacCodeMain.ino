@@ -2,16 +2,35 @@
 #include "limitSwitches.h"
 #include "gyro.h"
 #include "motors.h"
+#include "encoders.h" 
+
+double lastPrint = 0;
+double printInterval = 250; // ms
 
 void setup() {
-  Serial.begin(9600);
+  Serial.begin(115200);
+  delay(1000);
+
+  Serial.println("Starting ESP32");
+
+  encodersBegin();
+
+  Serial.println("Encoders initialized");
+
   limitConfig();
+
+  Serial.println("Limits initialized");
+
   gyroConfig();
+
+  Serial.println("Gyro initialized");
+
   motorConfig();
+
+  Serial.println("Motors initialized");
 }
 
 void loop() {
-
   if (readLimit(pinLimitOne) == 0){
     Serial.print("BetterMessage");
   }
@@ -21,12 +40,19 @@ void loop() {
   }
 
   startFan();
+  driveMotorA(100, 1);
+  driveMotorB(100, 0);
 
-  driveMotorA(255,1);
-  driveMotorB(255,0);
-
-  Serial.println(getGyroHeading());
+  if (millis() - lastPrint >= printInterval) {
+    lastPrint = millis();
+    
+    Serial.print("Heading: ");
+    Serial.print(getGyroHeading());
+    Serial.print(" | Left Encoder: ");
+    Serial.print(encoderLeft());
+    Serial.print(" | Right Encoder: ");
+    Serial.println(encoderRight());
+  }
 
   delay(250);
-  
 }
