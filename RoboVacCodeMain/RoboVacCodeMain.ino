@@ -1,13 +1,16 @@
 #include "config.h"
 #include "limitSwitches.h"
+#include "gyro.h"
 
 void setup() {
   Serial.begin(9600);
   limitConfig();
+  gyroConfig();
 
 }
 
 void loop() {
+
   if (readLimit(pinLimitOne) == 0){
     Serial.print("BetterMessage");
   }
@@ -16,6 +19,8 @@ void loop() {
     Serial.print("BetterMessage2");
   }
 
-  delay(100);
+  Serial.println(getGyroHeading());
+
+  delay(250);
 
 }

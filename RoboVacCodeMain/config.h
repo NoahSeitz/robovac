@@ -7,3 +7,6 @@
 const int pinLimitOne = 13;
 const int pinLimitTwo = 20;
 
+//Gyro 
+const int pinGyroSCL = 8;
+const int pinGyroSDA = 18;
