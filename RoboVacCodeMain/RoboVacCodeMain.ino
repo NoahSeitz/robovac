@@ -22,8 +22,11 @@ void loop() {
 
   startFan();
 
+  driveMotorA(255,1);
+  driveMotorB(255,0);
+
   Serial.println(getGyroHeading());
 
   delay(250);
-
+  
 }
