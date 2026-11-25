@@ -30,3 +30,7 @@ const int pinEncoder1One = 21;
 const int pinEncoder2One = 47;
 const int pinEncoder1Two = 11;
 const int pinEncoder2Two = 12;
+
+//IR Sensors
+const int pinIRDOLeft = 19;
+const int pinIRDORight = 14; 

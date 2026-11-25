@@ -3,6 +3,7 @@
 #include "gyro.h"
 #include "motors.h"
 #include "encoders.h" 
+#include "ir.h"
 
 double lastPrint = 0;
 double printInterval = 250; // ms
@@ -28,6 +29,10 @@ void setup() {
   motorConfig();
 
   Serial.println("Motors initialized");
+
+  irConfig();
+
+  Serial.println("IR initialized");
 }
 
 void loop() {
@@ -38,6 +43,8 @@ void loop() {
   if (readLimit(pinLimitTwo) == 0){
     Serial.print("BetterMessage2");
   }
+
+  Serial.print(readIR());
 
   startFan();
   driveMotorA(100, 1);
