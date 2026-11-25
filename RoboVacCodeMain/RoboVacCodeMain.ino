@@ -4,6 +4,8 @@
 #include "motors.h"
 #include "encoders.h" 
 #include "ir.h"
+#include "driveFunctions.h"
+#include "pid.h"
 
 double lastPrint = 0;
 double printInterval = 250; // ms
@@ -22,17 +24,22 @@ void setup() {
   Serial.println("Motors initialized");
   irConfig();
   Serial.println("IR initialized");
+  
 }
 
 void loop() {
-  if (readIR() == 0){
-    driveMotorA(100,1);
-    driveMotorB(100,0);
-  }
-  else{
-    driveMotorA(0,0);
-    driveMotorB(0,0);
-  }
+  Serial.println(getGyroHeading());
+  //pDrive(8,120,0);
+  //pTurn(90);
+  //Serial.println(encoderLeft());
+  //driveStraight(120,0);
+  //if (readIR() == 0){
+  //  driveForward(100);
+  //}
+  //else{
+  //driveMotorA(-100,0);
+  //  driveMotorB(0,0);
+  //}
 
-  delay(250);
+  delay(200);
 }

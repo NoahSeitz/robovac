@@ -59,3 +59,7 @@ void encodersReset() {
   rightCount = 0;
   interrupts();
 }
+
+double tickToInch(double ticks){
+  return ticks*((1*PI)/730);
+}
