@@ -22,24 +22,22 @@ double convertHeading(){
   }
 }
 
-void pTurn(int desiredHeading){
-  double p = 0;
+bool pTurn(double desiredHeading){
   double pK = 1;
-  double minSpeed = 100;
+  double minSpeed = 140;
   double currentHeading = convertHeading();
-  
+
   double error = desiredHeading - currentHeading;
   if (error > 180)  error -= 360;
   if (error < -180) error += 360;
 
-  if (abs(error) < 2.0) {
+  if (fabs(error) < 3) {
     driveMotorA(0, 0);
     driveMotorB(0, 0);
-    return;
+    return true;            // arrived
   }
 
-  double speed = abs(error) * pK;
-  
+  double speed = fabs(error) * pK;
   if (speed < minSpeed) speed = minSpeed;
   if (speed > 255)      speed = 255;
 
@@ -50,6 +48,16 @@ void pTurn(int desiredHeading){
     driveMotorA((int)speed, 0);
     driveMotorB((int)speed, 0);
   }
+  return false;             // still turning
+}
+
+void turnToHeading(double target) {
+  unsigned long start = millis();
+  while (!pTurn(target) && millis() - start < 4000) {
+    delay(5);
+  }
+  driveMotorA(0, 0);
+  driveMotorB(0, 0);
 }
 
 void driveStraight(int baseSpeed, double targetHeading) {
