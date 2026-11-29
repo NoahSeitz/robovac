@@ -1,5 +1,7 @@
 #pragma once
 
-int readLimit(int);
+int readLimitLeft();
+
+int readLimitRight();
 
 void limitConfig();

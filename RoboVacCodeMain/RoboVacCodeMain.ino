@@ -41,38 +41,12 @@ double currentHeading = 0;
 bool startingDrive = true;
 
 void loop() {
-  Serial.println(getGyroHeading());
+  Serial.println(readLimitLeft());
   if (startingDrive == true) {
     currentHeading = convertHeading();
   }
 
-  if (readIR() == 0) {
-    driveStraight(120, currentHeading);
-    startingDrive = false;
-  } 
-  else if (readIR() == 1) {
-    while (true) {
-      driveBackwards(120);
-      delay(500);
-      break;
-    }
-    turnTo = normalizeAngle(currentHeading - random(60, 130));
-    turnToHeading(turnTo);
-    currentHeading = convertHeading();
-    startingDrive = true;
-  } 
-  else if (readIR() == 2) {
-    while (true) {
-      driveBackwards(120);
-      delay(500);
-      break;
-    }
-    turnTo = normalizeAngle(currentHeading + random(60, 130));
-    turnToHeading(turnTo);
-    currentHeading = convertHeading();
-    startingDrive = true;
-  } 
-  else if (readIR() == 3) {
+  if (readIR() == 3 || (readLimitLeft() == 0 && readLimitRight())) {
     while (true) {
       driveBackwards(120);
       delay(500);
@@ -83,6 +57,31 @@ void loop() {
     currentHeading = convertHeading();
     startingDrive = true;
   }
-
-  delay(200);
+  else if (readIR() == 1 || readLimitLeft() == 0) {
+    while (true) {
+      driveBackwards(120);
+      delay(500);
+      break;
+    }
+    turnTo = normalizeAngle(currentHeading - random(60, 130));
+    turnToHeading(turnTo);
+    currentHeading = convertHeading();
+    startingDrive = true;
+  } 
+  else if (readIR() == 2 || readLimitRight() == 0) {
+    while (true) {
+      driveBackwards(120);
+      delay(500);
+      break;
+    }
+    turnTo = normalizeAngle(currentHeading + random(60, 130));
+    turnToHeading(turnTo);
+    currentHeading = convertHeading();
+    startingDrive = true;
+  } 
+  else if (readIR() == 0) {
+    driveStraight(150, currentHeading);
+    startingDrive = false;
+  } 
+  delay(100);
 }

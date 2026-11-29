@@ -7,7 +7,11 @@ void limitConfig(){
   pinMode(pinLimitTwo, INPUT_PULLUP);
 }
 
-int readLimit(int pin){
-  return digitalRead(pin);
+int readLimitRight(){
+  return digitalRead(pinLimitOne);
 }
 
+
+int readLimitLeft(){
+  return digitalRead(pinLimitTwo);
+}
