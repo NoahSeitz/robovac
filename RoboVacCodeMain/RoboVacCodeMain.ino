@@ -42,17 +42,17 @@ bool startingDrive = true;
 
 void loop() {
   Serial.println(readLimitLeft());
+  startFan();
   if (startingDrive == true) {
-    currentHeading = convertHeading();
+  currentHeading = convertHeading();
   }
-
   if (readIR() == 3 || (readLimitLeft() == 0 && readLimitRight())) {
-    while (true) {
+   while (true) {
       driveBackwards(120);
       delay(500);
       break;
     }
-    turnTo = normalizeAngle(currentHeading - random(90, 270));
+    turnTo = normalizeAngle(currentHeading - random(45, 315));
     turnToHeading(turnTo);
     currentHeading = convertHeading();
     startingDrive = true;
@@ -80,7 +80,7 @@ void loop() {
     startingDrive = true;
   } 
   else if (readIR() == 0) {
-    driveStraight(150, currentHeading);
+    driveStraight(255, currentHeading);
     startingDrive = false;
   } 
   delay(100);
