@@ -80,7 +80,7 @@ void loop() {
     startingDrive = true;
   } 
   else if (readIR() == 0) {
-    driveStraight(255, currentHeading);
+    driveStraight(200, currentHeading);
     startingDrive = false;
   } 
   delay(100);
